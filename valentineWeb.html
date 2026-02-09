@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Be My Valentine?</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        background: radial-gradient(circle at top, #ffd1dc, #ff9a9e, #fad0c4);
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        overflow: hidden;
+      }
+
+      .wrapper {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(8px);
+        padding: 35px 25px;
+        border-radius: 24px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        max-width: 90%;
+        width: 360px;
+        z-index: 2;
+        animation: floatCard 4s ease-in-out infinite;
+      }
+
+      @keyframes floatCard {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      h1 {
+        color: #ff4b6e;
+        margin: 0 0 10px 0;
+        font-size: clamp(22px, 5vw, 28px);
+      }
+
+      .subtitle {
+        color: #666;
+        margin-bottom: 10px;
+      }
+
+      #message {
+        margin-top: 10px;
+        font-size: 18px;
+        color: #ff4b6e;
+        display: none;
+        font-weight: bold;
+      }
+
+      /* Buttons placed OUTSIDE the card */
+      .buttons {
+        margin-top: 25px;
+        display: flex;
+        gap: 18px;
+        justify-content: center;
+        align-items: center;
+        z-index: 3;
+        position: relative;
+      }
+
+      button {
+        padding: 12px 26px;
+        border: none;
+        border-radius: 999px;
+        font-size: 16px;
+        cursor: pointer;
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+        touch-action: manipulation;
+      }
+
+      #yesBtn {
+        background: linear-gradient(135deg, #ff4b6e, #ff758c);
+        color: white;
+        font-size: 18px;
+        box-shadow: 0 6px 14px rgba(255, 75, 110, 0.45);
+      }
+
+      #noBtn {
+        background: #f0f0f0;
+        color: #333;
+        position: relative;
+      }
+
+      /* Floating hearts */
+      .heart {
+        position: absolute;
+        bottom: -50px;
+        font-size: 24px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.8;
+        pointer-events: none;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) scale(0.8);
+          opacity: 0.8;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-110vh) scale(1.2);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="hearts"></div>
+
+    <div class="wrapper">
+      <div class="card">
+        <h1>Will you be my Valentine? 💖</h1>
+        <p class="subtitle">
+          A small question… but a very big smile if you say yes 😊
+        </p>
+        <div id="message">Yay! Can't wait for our Valentine! 🥰</div>
+      </div>
+
+      <div class="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+      </div>
+    </div>
+
+    <script>
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      const message = document.getElementById("message");
+      const heartsContainer = document.getElementById("hearts");
+
+      let scale = 1;
+
+      // Make Yes bigger when No is clicked
+      noBtn.addEventListener("click", () => {
+        scale += 0.18;
+        yesBtn.style.transform = `scale(${scale})`;
+      });
+
+      // Make No button run away (desktop + mobile)
+      function moveNoButton() {
+        const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+        const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        noBtn.style.position = "fixed";
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+      }
+
+      noBtn.addEventListener("mouseenter", moveNoButton);
+      noBtn.addEventListener("touchstart", moveNoButton);
+
+      // Show message when Yes is clicked
+      yesBtn.addEventListener("click", () => {
+        message.style.display = "block";
+        yesBtn.style.transform = `scale(${scale + 0.2})`;
+      });
+
+      // Floating hearts generator
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 5 + Math.random() * 3 + "s";
+        heart.style.fontSize = 18 + Math.random() * 20 + "px";
+
+        heartsContainer.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 7000);
+      }
+
+      setInterval(createHeart, 600);
+    </script>
+  </body>
+</html>
