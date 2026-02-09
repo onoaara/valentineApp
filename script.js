@@ -5,33 +5,42 @@ const heartsContainer = document.getElementById("hearts");
 
 let scale = 1;
 
-// Make Yes bigger when No is clicked
-noBtn.addEventListener("click", () => {
-  scale += 0.18;
-  yesBtn.style.transform = `scale(${scale})`;
-});
+if (noBtn && yesBtn) {
+  // Make Yes bigger when No is clicked or moves
+  const increaseScale = () => {
+    scale += 0.18;
+    yesBtn.style.transform = `scale(${scale})`;
+  };
 
-// Make No button run away (desktop + mobile)
-function moveNoButton() {
-  const maxX = window.innerWidth - noBtn.offsetWidth - 20;
-  const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+  noBtn.addEventListener("click", increaseScale);
 
-  const randomX = Math.random() * maxX;
-  const randomY = Math.random() * maxY;
+  // Make No button run away (desktop + mobile)
+  function moveNoButton() {
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
 
-  noBtn.style.position = "fixed";
-  noBtn.style.left = randomX + "px";
-  noBtn.style.top = randomY + "px";
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+    
+    // Make Yes bigger each time No changes location
+    increaseScale();
+  }
+
+  noBtn.addEventListener("mouseenter", moveNoButton);
+  noBtn.addEventListener("touchstart", moveNoButton);
 }
 
-noBtn.addEventListener("mouseenter", moveNoButton);
-noBtn.addEventListener("touchstart", moveNoButton);
-
-// Show message when Yes is clicked
-yesBtn.addEventListener("click", () => {
-  message.style.display = "block";
-  yesBtn.style.transform = `scale(${scale + 0.2})`;
-});
+if (yesBtn) {
+  // Show message when Yes is clicked
+  yesBtn.addEventListener("click", () => {
+    if (noBtn) noBtn.style.display = "none";
+    window.location.href = "success.html";
+  });
+}
 
 // Floating hearts generator
 function createHeart() {
